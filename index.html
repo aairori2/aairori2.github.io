@@ -123,6 +123,10 @@
     .card.featured .note { margin-top: .9rem; }
     .card.featured .note { color: var(--muted); font-size: .88rem; }
     .btn[hidden] { display: none; }
+    .feat-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: .9rem 2rem; margin: 1.3rem 0 0; }
+    .feat-list li { font-size: .95rem; line-height: 1.55; padding-left: .9rem; border-left: 2px solid var(--accent); }
+    .feat-list li strong { display: block; font-weight: 600; margin-bottom: .1rem; }
+    @media (min-width: 800px) { .feat-list { grid-template-columns: repeat(2, 1fr); } }
 
 
 
@@ -447,20 +451,35 @@
           
         </article>
 
+        <article class="card featured" id="lab-tracker" aria-labelledby="lab-tracker-title">
+          <div>
+            <p class="kind">Web app I designed and built · open source, live on GitHub Pages</p>
+            <h3 id="lab-tracker-title">SOC Fractionation Lab Tracker</h3>
+            <ul class="tags"><li>LIMS-Style Workflow</li><li>QA/QC</li><li>PostgreSQL / Supabase</li><li>Offline-First</li><li>Python QC Pipeline</li><li>Tested</li></ul>
+            <p>A lightweight lab information system for our soil organic carbon fractionation protocol. I defined the sample workflow and data requirements, then built and deployed a web app that follows each sample by ID through every protocol step and carbon fraction (free POM, DOM, occluded POM and mineral-associated OM), turns analyzer output into carbon stock, and flags results that need a second look.</p>
+            <ul class="feat-list">
+              <li><strong>Chain of custody.</strong> Status, protocol progress, timestamps and notes for every sample ID, with Today and Timeline views for the bench.</li>
+              <li><strong>Carbon calculations.</strong> Converts fraction % C, dry masses, bulk density and depth into g C per kg soil and Mg C/ha, weighting each fraction by its share of the soil.</li>
+              <li><strong>QA/QC checks.</strong> Live flags for missing or zero values, out-of-range results, replicate CV, mass recovery and carbon recovery. A Python pipeline adds a one-sided t-test against site history and ANOVA for check-standard drift.</li>
+              <li><strong>Lab overview and reports.</strong> Project tracking with a dashboard filter, charts of QC results, weekly throughput and carbon by fraction, and a printable lab report.</li>
+              <li><strong>Dependable data.</strong> Supabase (Postgres) sync with SQL I wrote, an offline fallback in the browser, and CSV export for analysis.</li>
+              <li><strong>Tested.</strong> The app formulas and the pipeline share one worked example, checked by Node and pytest test suites.</li>
+            </ul>
+            <div class="actions feat-actions">
+              <a class="btn btn-solid" href="https://aairori2.github.io/soc-lab-tracker/" target="_blank" rel="noopener">Open the live app</a>
+              <a class="btn btn-line" href="https://aairori2.github.io/soc-lab-tracker/?demo=1" target="_blank" rel="noopener">Try the demo</a>
+              <a class="btn btn-line" href="https://github.com/aairori2/soc-lab-tracker" target="_blank" rel="noopener">View GitHub repo</a>
+            </div>
+            <p class="note">The demo loads 40 made-up Sandhills samples and never reads or writes the lab database.</p>
+          </div>
+        </article>
+
         <article class="card">
           <p class="kind">USDA-funded, multi-state research</p>
           <h3>Soil carbon fractionation and GHG measurement</h3>
           <ul class="tags"><li>Metadata Standardization</li><li>Audit Provenance</li><li>Multi-Site Field Ops</li></ul>
           <p>On farms and ranches under agreements with UNL research facilities, I help design the experiment, sample in the field, run all lab analyses, and produce the data and report. I measure greenhouse gases with field chambers, calculate CO₂, N₂O, and CH₄ myself, and write the metadata and QA/QC that support USDA and partner audits.</p>
           <div class="links"><a href="https://github.com/aairori2" target="_blank" rel="noopener">View profile &amp; code</a></div>
-        </article>
-
-        <article class="card">
-          <p class="kind">Web app and data system, open source</p>
-          <h3>SOC Fractionation Lab Tracker</h3>
-          <ul class="tags"><li>Chain of Custody</li><li>QA/QC</li><li>PostgreSQL / Supabase</li><li>Offline-First</li></ul>
-          <p>I defined the sample workflow and data requirements, then built and deployed a web app that follows samples through all five soil carbon fractions by sample ID and protocol step, with a Supabase (Postgres) backend, SQL I wrote, an offline fallback, and data export.</p>
-          <div class="links"><a href="https://github.com/aairori2/soc-lab-tracker" target="_blank" rel="noopener">View GitHub repo</a></div>
         </article>
 
         <article class="card">
